@@ -1,11 +1,9 @@
-/* app.js - client side logic for signup interactions */
-const STATES_URL = 'data/states.json';
-const COUNTIES_URL = 'data/counties.json';
+const STATES_URL = './states.json';
+const COUNTIES_URL = './counties.json';
 const takenUsernames = ['admin','user','test','demo','ramo','shwayze'];
 
 function populateStates(states) {
   const sel = document.getElementById('state');
-  // clear then add
   sel.innerHTML = '<option value="">-- Select State --</option>';
   states.forEach(s=>{
     const opt = document.createElement('option');
@@ -15,12 +13,10 @@ function populateStates(states) {
   });
 }
 
-// populate counties when state selected
 function updateCounties(countiesMap, state) {
   const sel = document.getElementById('county');
   sel.innerHTML = '<option value="">-- Select County --</option>';
   if (!state || !countiesMap[state]) {
-    // no counties available for that state in our data
     const opt = document.createElement('option');
     opt.value = '';
     opt.textContent = 'No county list available';
@@ -35,7 +31,6 @@ function updateCounties(countiesMap, state) {
   });
 }
 
-/* ZIP lookup using zippopotam.us */
 async function lookupZip(zip) {
   const zipMsg = document.getElementById('zipMsg');
   const zipInfo = document.getElementById('zipInfo');
@@ -56,7 +51,6 @@ async function lookupZip(zip) {
       return;
     }
     const data = await res.json();
-    // use first place
     const place = data.places && data.places[0];
     if (place) {
       city.value = place['place name'] || '';
@@ -70,7 +64,6 @@ async function lookupZip(zip) {
   }
 }
 
-/* Username availability realtime */
 function checkUsernameAvailability(val) {
   const help = document.getElementById('usernameHelp');
   if (!val) { help.textContent = ''; help.className = 'form-text'; return; }
@@ -83,29 +76,21 @@ function checkUsernameAvailability(val) {
   }
 }
 
-/* Suggested password */
 function suggestPassword() {
   const s = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(n=>('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()')[n%74]).join('');
   return s.slice(0,12);
 }
 
-/* On DOM ready */
 document.addEventListener('DOMContentLoaded', async function(){
-  // load states and counties (local JSON)
   const [stRes, ctRes] = await Promise.all([fetch(STATES_URL), fetch(COUNTIES_URL)]);
   const states = await stRes.json();
   const counties = await ctRes.json();
   populateStates(states);
 
-  // Requirement hint: do not create an event listener, just call the function directly to load states.
-  // (Already called above.)
-
-  // state change -> update counties
   document.getElementById('state').addEventListener('change', e=>{
     updateCounties(counties, e.target.value);
   });
 
-  // zip input behavior: when length 5 typed or on blur
   const zipInput = document.getElementById('zip');
   zipInput.addEventListener('input', e=>{
     const v = e.target.value.trim();
@@ -116,10 +101,8 @@ document.addEventListener('DOMContentLoaded', async function(){
     if (v.length >= 5) lookupZip(v);
   });
 
-  // username input realtime
   document.getElementById('username').addEventListener('input', e=> checkUsernameAvailability(e.target.value.trim()));
 
-  // password suggested on focus or when clicking Suggest button
   const pwd = document.getElementById('password');
   const pwdSuggest = document.getElementById('pwdSuggest');
   pwd.addEventListener('focus', ()=>{
@@ -129,11 +112,9 @@ document.addEventListener('DOMContentLoaded', async function(){
   document.getElementById('togglePwd').addEventListener('click', ()=>{
     const s = suggestPassword();
     pwdSuggest.textContent = 'Suggested: ' + s;
-    // also copy to clipboard for convenience
     navigator.clipboard?.writeText(s).catch(()=>{});
   });
 
-  // retype password validation realtime
   const retype = document.getElementById('retype');
   function validatePasswords() {
     const p = pwd.value || '';
@@ -151,7 +132,6 @@ document.addEventListener('DOMContentLoaded', async function(){
   pwd.addEventListener('input', validatePasswords);
   retype.addEventListener('input', validatePasswords);
 
-  // form submit validation
   document.getElementById('signupForm').addEventListener('submit', function(ev){
     ev.preventDefault();
     const errors = [];
@@ -165,9 +145,7 @@ document.addEventListener('DOMContentLoaded', async function(){
       errDiv.innerHTML = errors.map(e=>'<div>'+e+'</div>').join('');
       return;
     }
-    // success: save and redirect to welcome page
     localStorage.setItem('signed_username', username);
-    // add username to taken list to simulate persistence for this demo
     try { takenUsernames.push(username.toLowerCase()); } catch(e){}
     window.location.href = 'welcome.html?u=' + encodeURIComponent(username);
   });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Sign Up</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="container py-5">
@@ -19,26 +19,22 @@
               <input type="text" id="username" class="form-control" required>
               <div id="usernameHelp" class="form-text"></div>
             </div>
-
             <div class="col-md-6">
               <label for="email" class="form-label">Email</label>
               <input type="email" id="email" class="form-control" required>
             </div>
-
             <div class="col-md-4">
               <label for="state" class="form-label">State</label>
               <select id="state" class="form-select" required>
                 <option value="">-- Select State --</option>
               </select>
             </div>
-
             <div class="col-md-4">
               <label for="county" class="form-label">County</label>
               <select id="county" class="form-select">
                 <option value="">-- Select County --</option>
               </select>
             </div>
-
             <div class="col-md-4">
               <label for="zip" class="form-label">Zip Code</label>
               <div class="d-flex">
@@ -47,22 +43,18 @@
               </div>
               <div id="zipInfo" class="form-text"></div>
             </div>
-
             <div class="col-md-6">
               <label for="city" class="form-label">City</label>
               <input type="text" id="city" class="form-control" readonly>
             </div>
-
             <div class="col-md-3">
               <label for="lat" class="form-label">Latitude</label>
               <input type="text" id="lat" class="form-control" readonly>
             </div>
-
             <div class="col-md-3">
               <label for="lon" class="form-label">Longitude</label>
               <input type="text" id="lon" class="form-control" readonly>
             </div>
-
             <div class="col-md-6">
               <label for="password" class="form-label">Password</label>
               <div class="d-flex">
@@ -71,13 +63,11 @@
               </div>
               <div id="pwdSuggest" class="form-text"></div>
             </div>
-
             <div class="col-md-6">
               <label for="retype" class="form-label">Retype Password</label>
               <input type="password" id="retype" class="form-control" required>
               <div id="pwdMsg" class="form-text"></div>
             </div>
-
             <div class="col-12">
               <button class="btn btn-primary" id="submitBtn" type="submit">Submit</button>
               <div id="formErrors" class="mt-3 text-danger"></div>
@@ -87,7 +77,6 @@
       </div>
     </div>
   </main>
-
-  <script src="./js/app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
