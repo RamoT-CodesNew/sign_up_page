@@ -1,0 +1,67 @@
+{
+  "California": [
+    "Los Angeles County",
+    "San Diego County",
+    "Orange County",
+    "Riverside County",
+    "San Bernardino County",
+    "Santa Clara County"
+  ],
+  "New York": [
+    "Kings County",
+    "Queens County",
+    "New York County",
+    "Suffolk County",
+    "Bronx County",
+    "Richmond County"
+  ],
+  "Texas": [
+    "Harris County",
+    "Dallas County",
+    "Tarrant County",
+    "Bexar County",
+    "Travis County"
+  ],
+  "Florida": [
+    "Miami-Dade County",
+    "Broward County",
+    "Palm Beach County",
+    "Hillsborough County"
+  ],
+  "Illinois": [
+    "Cook County",
+    "DuPage County",
+    "Lake County",
+    "Will County"
+  ],
+  "Pennsylvania": [
+    "Philadelphia County",
+    "Allegheny County",
+    "Montgomery County",
+    "Bucks County"
+  ],
+  "Ohio": [
+    "Cuyahoga County",
+    "Franklin County",
+    "Hamilton County",
+    "Summit County"
+  ],
+  "Georgia": [
+    "Fulton County",
+    "Cobb County",
+    "Gwinnett County",
+    "Dekalb County"
+  ],
+  "North Carolina": [
+    "Mecklenburg County",
+    "Wake County",
+    "Guilford County",
+    "Forsyth County"
+  ],
+  "Michigan": [
+    "Wayne County",
+    "Oakland County",
+    "Macomb County",
+    "Kent County"
+  ]
+}
